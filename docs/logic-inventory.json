@@ -1,0 +1,1086 @@
+{
+  "$schema": "./logic-inventory.schema.json",
+  "version": "1.0",
+  "generatedAt": "2026-08-20",
+  "totalTools": 102,
+  "categories": {
+    "ai": {
+      "count": 6,
+      "tools": {
+        "prompt-formatter": {
+          "path": "src/tools/ai/prompt-formatter/logic.ts",
+          "exports": [
+            { "name": "formatPrompt", "kind": "function", "signature": "(rawPrompt: string, options: FormatOptions) => string", "pure": true, "async": false }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Pure synchronous text transformation"
+        },
+        "prompt-optimizer": {
+          "path": "src/tools/ai/prompt-optimizer/logic.ts",
+          "exports": [
+            { "name": "analyzePrompt", "kind": "function", "signature": "(prompt: string) => PromptAnalysis", "pure": true, "async": false }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Pure heuristic analysis"
+        },
+        "prompt-variable-injector": {
+          "path": "src/tools/ai/prompt-variable-injector/logic.ts",
+          "exports": [
+            { "name": "detectVariables", "kind": "function", "signature": "(tpl: string) => string[]", "pure": true, "async": false },
+            { "name": "injectVariables", "kind": "function", "signature": "(tpl: string, values: Record<string, string>) => InjectResult", "pure": true, "async": false }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "rag-chunk-viewer": {
+          "path": "src/tools/ai/rag-chunk-viewer/logic.ts",
+          "exports": [
+            { "name": "chunkText", "kind": "function", "signature": "(text: string, opts: ChunkOptions) => Chunk[]", "pure": true, "async": false },
+            { "name": "summarizeChunks", "kind": "function", "signature": "(chunks: Chunk[]) => ChunkStats", "pure": true, "async": false }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "system-prompt-generator": {
+          "path": "src/tools/ai/system-prompt-generator/logic.ts",
+          "exports": [
+            { "name": "buildSystemPrompt", "kind": "function", "signature": "(input: SystemPromptInput) => string", "pure": true, "async": false }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "token-counter": {
+          "path": "src/tools/ai/token-counter/logic.ts",
+          "exports": [
+            { "name": "estimateTokens", "kind": "function", "signature": "(text: string) => TokenEstimate", "pure": true, "async": false }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "color": {
+      "count": 6,
+      "tools": {
+        "color-picker": {
+          "path": "src/tools/color/color-picker/logic.ts",
+          "exports": [
+            { "name": "rgbToHsl", "kind": "function", "pure": true },
+            { "name": "hslToRgb", "kind": "function", "pure": true },
+            { "name": "clampChannel", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "contrast-checker": {
+          "path": "src/tools/color/contrast-checker/logic.ts",
+          "exports": [
+            { "name": "parseHex", "kind": "function", "pure": true },
+            { "name": "relativeLuminance", "kind": "function", "pure": true },
+            { "name": "contrastRatio", "kind": "function", "pure": true },
+            { "name": "evaluateWcag", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "hex-to-hsl": {
+          "path": "src/tools/color/hex-to-hsl/logic.ts",
+          "exports": [
+            { "name": "parseHex", "kind": "function", "pure": true },
+            { "name": "rgbToHsl", "kind": "function", "pure": true },
+            { "name": "hslToRgb", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "hex-to-rgb": {
+          "path": "src/tools/color/hex-to-rgb/logic.ts",
+          "exports": [
+            { "name": "parseHex", "kind": "function", "pure": true },
+            { "name": "HexToRgbResult", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "palette-generator": {
+          "path": "src/tools/color/palette-generator/logic.ts",
+          "exports": [
+            { "name": "generatePalette", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "tailwind-color-matcher": {
+          "path": "src/tools/color/tailwind-color-matcher/logic.ts",
+          "exports": [
+            { "name": "TAILWIND_COLORS", "kind": "const" },
+            { "name": "matchTailwind", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "crypto": {
+      "count": 6,
+      "tools": {
+        "aes-encrypt-decrypt": {
+          "path": "src/tools/crypto/aes-encrypt-decrypt/logic.ts",
+          "exports": [
+            { "name": "processAes", "kind": "function", "signature": "(mode: 'encrypt'|'decrypt', content: string, pass: string) => AesResult", "pure": true, "async": false }
+          ],
+          "imports": ["crypto-js"],
+          "browserOnly": false,
+          "notes": "Pure once key+mode fixed; external dep"
+        },
+        "hash-generator": {
+          "path": "src/tools/crypto/hash-generator/logic.ts",
+          "exports": [
+            { "name": "generateHashes", "kind": "function", "signature": "(text: string) => HashResult", "pure": true, "async": false }
+          ],
+          "imports": ["crypto-js"],
+          "browserOnly": false
+        },
+        "hmac-generator": {
+          "path": "src/tools/crypto/hmac-generator/logic.ts",
+          "exports": [
+            { "name": "generateHmac", "kind": "function", "signature": "(msg: string, key: string, algo: string, enc: string) => string", "pure": true, "async": false }
+          ],
+          "imports": ["crypto-js"],
+          "browserOnly": false
+        },
+        "jwt-decoder": {
+          "path": "src/tools/crypto/jwt-decoder/logic.ts",
+          "exports": [
+            { "name": "decodeJwt", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["atob"],
+          "notes": "Uses atob (available in all modern envs incl. Node>=16); Node>=16 OK"
+        },
+        "password-generator": {
+          "path": "src/tools/crypto/password-generator/logic.ts",
+          "exports": [
+            { "name": "generatePassword", "kind": "function" },
+            { "name": "estimateEntropy", "kind": "function" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true,
+          "uses": ["crypto.getRandomValues"],
+          "notes": "Random output - test via structure/entropy not exact value"
+        },
+        "password-strength-checker": {
+          "path": "src/tools/crypto/password-strength-checker/logic.ts",
+          "exports": [
+            { "name": "analyzeStrength", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "css": {
+      "count": 10,
+      "tools": {
+        "border-radius-generator": {
+          "path": "src/tools/css/border-radius-generator/logic.ts",
+          "exports": [
+            { "name": "buildBorderRadius", "kind": "function", "pure": true },
+            { "name": "randomBlobCorners", "kind": "function" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true
+        },
+        "box-shadow-generator": {
+          "path": "src/tools/css/box-shadow-generator/logic.ts",
+          "exports": [
+            { "name": "buildBoxShadow", "kind": "function", "pure": true },
+            { "name": "newLayer", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "clamp-calculator": {
+          "path": "src/tools/css/clamp-calculator/logic.ts",
+          "exports": [
+            { "name": "computeClamp", "kind": "function", "signature": "(p: ClampParams) => ClampResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "css-minifier": {
+          "path": "src/tools/css/css-minifier/logic.ts",
+          "exports": [
+            { "name": "minifyCss", "kind": "function", "pure": true },
+            { "name": "prettyCss", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["Blob"],
+          "notes": "Uses new Blob to compute byte size; polyfill / stub Blob in non-browser env"
+        },
+        "flexbox-playground": {
+          "path": "src/tools/css/flexbox-playground/logic.ts",
+          "exports": [
+            { "name": "buildFlexCss", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "glassmorphism-generator": {
+          "path": "src/tools/css/glassmorphism-generator/logic.ts",
+          "exports": [
+            { "name": "buildGlassCss", "kind": "function", "pure": true },
+            { "name": "buildGlassCssString", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "gradient-generator": {
+          "path": "src/tools/css/gradient-generator/logic.ts",
+          "exports": [
+            { "name": "buildGradient", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "grid-playground": {
+          "path": "src/tools/css/grid-playground/logic.ts",
+          "exports": [
+            { "name": "buildGridCss", "kind": "function", "pure": true },
+            { "name": "cellColor", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "neumorphism-generator": {
+          "path": "src/tools/css/neumorphism-generator/logic.ts",
+          "exports": [
+            { "name": "buildNeumorphShadow", "kind": "function", "pure": true },
+            { "name": "neumorphBackground", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "text-shadow-generator": {
+          "path": "src/tools/css/text-shadow-generator/logic.ts",
+          "exports": [
+            { "name": "buildTextShadow", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "date": {
+      "count": 5,
+      "tools": {
+        "countdown-timer": {
+          "path": "src/tools/date/countdown-timer/logic.ts",
+          "exports": [
+            { "name": "computeCountdown", "kind": "function", "signature": "(target: number, now: number, startedAt?: number) => CountdownState", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Time-dependent - inject `now` in tests"
+        },
+        "date-difference": {
+          "path": "src/tools/date/date-difference/logic.ts",
+          "exports": [
+            { "name": "computeDateDifference", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "iso-date-formatter": {
+          "path": "src/tools/date/iso-date-formatter/logic.ts",
+          "exports": [
+            { "name": "formatDateValue", "kind": "function", "signature": "(date: Date|string|number, formatId: string, locale?: string) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Intl-based - locale dependent"
+        },
+        "timestamp-converter": {
+          "path": "src/tools/date/timestamp-converter/logic.ts",
+          "exports": [
+            { "name": "convertTimestamp", "kind": "function", "signature": "(input: string|number) => TimestampResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Timezone-aware - pin TZ in tests"
+        },
+        "timezone-converter": {
+          "path": "src/tools/date/timezone-converter/logic.ts",
+          "exports": [
+            { "name": "TIMEZONES", "kind": "const" },
+            { "name": "convert", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Timezone-aware - pin TZ in tests"
+        }
+      }
+    },
+    "encoder": {
+      "count": 9,
+      "tools": {
+        "base64-encoder": {
+          "path": "src/tools/encoder/base64-encoder/logic.ts",
+          "exports": [
+            { "name": "encodeBase64", "kind": "function", "signature": "(input: string) => string", "pure": true },
+            { "name": "decodeBase64", "kind": "function", "signature": "(input: string) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "uses": ["btoa", "atob"],
+          "notes": "btoa/atob available in Node>=16 globals"
+        },
+        "binary-converter": {
+          "path": "src/tools/encoder/binary-converter/logic.ts",
+          "exports": [
+            { "name": "textToBinary", "kind": "function", "signature": "(input: string) => ConvertResult", "pure": true },
+            { "name": "binaryToText", "kind": "function", "signature": "(input: string) => ConvertResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "gzip-compressor": {
+          "path": "src/tools/encoder/gzip-compressor/logic.ts",
+          "exports": [
+            { "name": "compressText", "kind": "function", "signature": "(input: string, algo: 'gzip'|'deflate') => GzipResult", "pure": true },
+            { "name": "decompressText", "kind": "function", "signature": "(input: string, algo: 'gzip'|'deflate') => GzipResult", "pure": true }
+          ],
+          "imports": ["pako"],
+          "browserOnly": false,
+          "uses": ["btoa", "atob", "TextEncoder"]
+        },
+        "hex-converter": {
+          "path": "src/tools/encoder/hex-converter/logic.ts",
+          "exports": [
+            { "name": "textToHex", "kind": "function", "signature": "(input: string) => ConvertResult", "pure": true },
+            { "name": "hexToText", "kind": "function", "signature": "(input: string) => ConvertResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "uses": ["TextEncoder", "TextDecoder"]
+        },
+        "html-entity-encoder": {
+          "path": "src/tools/encoder/html-entity-encoder/logic.ts",
+          "exports": [
+            { "name": "encodeHtmlEntities", "kind": "function", "signature": "(input: string) => string", "pure": true },
+            { "name": "decodeHtmlEntities", "kind": "function", "signature": "(input: string) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "morse-code": {
+          "path": "src/tools/encoder/morse-code/logic.ts",
+          "exports": [
+            { "name": "morseEncode", "kind": "function", "signature": "(input: string) => MorseResult", "pure": true },
+            { "name": "MORSE_TABLE", "kind": "const" },
+            { "name": "MORSE_REVERSE", "kind": "const" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "rot13-cipher": {
+          "path": "src/tools/encoder/rot13-cipher/logic.ts",
+          "exports": [
+            { "name": "caesarShift", "kind": "function", "signature": "(input: string, shift: number) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "unicode-inspector": {
+          "path": "src/tools/encoder/unicode-inspector/logic.ts",
+          "exports": [
+            { "name": "inspectUnicode", "kind": "function", "signature": "(input: string) => UnicodeInspection", "pure": true },
+            { "name": "categoryOf", "kind": "function", "signature": "(cp: number, ch: string) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "uses": ["TextEncoder"]
+        },
+        "url-encoder": {
+          "path": "src/tools/encoder/url-encoder/logic.ts",
+          "exports": [
+            { "name": "urlEncode", "kind": "function", "signature": "(input: string) => string", "pure": true },
+            { "name": "urlDecode", "kind": "function", "signature": "(input: string) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "github": {
+      "count": 5,
+      "tools": {
+        "commit-message-generator": {
+          "path": "src/tools/github/commit-message-generator/logic.ts",
+          "exports": [
+            { "name": "buildCommitMessage", "kind": "function", "signature": "(input: CommitInput) => { message: string; warnings: string[] }", "pure": true },
+            { "name": "COMMIT_TYPES", "kind": "const" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "gitignore-generator": {
+          "path": "src/tools/github/gitignore-generator/logic.ts",
+          "exports": [
+            { "name": "GitignoreOption", "kind": "interface" },
+            { "name": "buildGitignore", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "license-generator": {
+          "path": "src/tools/github/license-generator/logic.ts",
+          "exports": [
+            { "name": "LICENSES", "kind": "const", "kind2": "LicenseInfo[]" },
+            { "name": "buildLicense", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Large file (~1000+ lines) with inlined license text"
+        },
+        "markdown-badge-generator": {
+          "path": "src/tools/github/markdown-badge-generator/logic.ts",
+          "exports": [
+            { "name": "buildShieldUrl", "kind": "function", "signature": "(o: BadgeOptions) => string", "pure": true },
+            { "name": "buildMarkdown", "kind": "function", "signature": "(o: BadgeOptions) => string", "pure": true },
+            { "name": "BADGE_COLORS", "kind": "const" },
+            { "name": "BADGE_STYLES", "kind": "const" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "readme-generator": {
+          "path": "src/tools/github/readme-generator/logic.ts",
+          "exports": [
+            { "name": "buildReadme", "kind": "function", "signature": "(opts: ReadmeOptions) => string", "pure": true },
+            { "name": "LICENSE_OPTIONS", "kind": "const" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "image": {
+      "count": 6,
+      "tools": {
+        "base64-image-encoder": {
+          "path": "src/tools/image/base64-image-encoder/logic.ts",
+          "exports": [
+            { "name": "fileToDataUrl", "kind": "function", "signature": "(file: File) => Promise<string>", "async": true },
+            { "name": "rawBase64", "kind": "function", "pure": true },
+            { "name": "dataUrlMime", "kind": "function", "pure": true },
+            { "name": "htmlImgTag", "kind": "function", "pure": true },
+            { "name": "baseName", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["FileReader", "File"]
+        },
+        "color-extractor": {
+          "path": "src/tools/image/color-extractor/logic.ts",
+          "exports": [
+            { "name": "loadImage", "kind": "function", "signature": "(file: File) => Promise<HTMLImageElement>", "async": true },
+            { "name": "extractPalette", "kind": "function", "signature": "(file: File, size: number) => Promise<PaletteSwatch[]>", "async": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["Canvas", "document.createElement", "URL.createObjectURL", "HTMLImageElement"]
+        },
+        "exif-metadata-viewer": {
+          "path": "src/tools/image/exif-metadata-viewer/logic.ts",
+          "exports": [
+            { "name": "parseExif", "kind": "function", "signature": "(bytes: ArrayBuffer|Uint8Array) => ExifParseResult", "pure": true },
+            { "name": "ExifField", "kind": "interface" },
+            { "name": "ExifGps", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Pure binary parser - fully Node-testable"
+        },
+        "image-compressor": {
+          "path": "src/tools/image/image-compressor/logic.ts",
+          "exports": [
+            { "name": "compressImage", "kind": "function", "signature": "(file: File, quality: number, format: ImageFormat) => Promise<CompressResult>", "async": true },
+            { "name": "fileSizeLabel", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["Canvas"]
+        },
+        "image-format-converter": {
+          "path": "src/tools/image/image-format-converter/logic.ts",
+          "exports": [
+            { "name": "convertImage", "kind": "function", "signature": "(file: File, format: ImageFormat) => Promise<ConvertResult>", "async": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["Canvas"]
+        },
+        "image-resizer": {
+          "path": "src/tools/image/image-resizer/logic.ts",
+          "exports": [
+            { "name": "computeTargetDimensions", "kind": "function", "signature": "(origW: number, origH: number, w: number, h: number, unit: Unit, aspectLock: boolean) => TargetDimensions", "pure": true },
+            { "name": "resizeImage", "kind": "function", "signature": "(file: File, dims: TargetDimensions) => Promise<Blob>", "async": true }
+          ],
+          "imports": [],
+          "browserOnly": true,
+          "browserApis": ["Canvas"],
+          "notes": "computeTargetDimensions is pure-sync and Node-testable"
+        }
+      }
+    },
+    "json": {
+      "count": 10,
+      "tools": {
+        "escape-json": {
+          "path": "src/tools/json/escape-json/logic.ts",
+          "exports": [
+            { "name": "escapeJsonString", "kind": "function", "signature": "(input: string, options: EscapeOptions) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "json-diff": {
+          "path": "src/tools/json/json-diff/logic.ts",
+          "exports": [
+            { "name": "diffJson", "kind": "function", "signature": "(aText: string, bText: string) => JsonDiffResult", "pure": true },
+            { "name": "DiffKind", "kind": "type" },
+            { "name": "DiffEntry", "kind": "interface" },
+            { "name": "JsonDiffResult", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "json-formatter": {
+          "path": "src/tools/json/json-formatter/logic.ts",
+          "exports": [
+            { "name": "formatJson", "kind": "function", "signature": "(input: string, indent: number = 2) => FormatJsonResult", "pure": true },
+            { "name": "minifyJson", "kind": "function", "signature": "(input: string) => FormatJsonResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "json-minifier": {
+          "path": "src/tools/json/json-minifier/logic.ts",
+          "exports": [
+            { "name": "transformJson", "kind": "function", "signature": "(input: string, indent: number) => JsonTransformResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Pure string transform"
+        },
+        "json-path": {
+          "path": "src/tools/json/json-path/logic.ts",
+          "exports": [
+            { "name": "evaluateJsonPath", "kind": "function", "signature": "(jsonText: string, query: string) => JsonPathResult", "pure": true },
+            { "name": "JsonPathResult", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Large file (>417 lines) - full JSONPath engine"
+        },
+        "json-to-yaml": {
+          "path": "src/tools/json/json-to-yaml/logic.ts",
+          "exports": [
+            { "name": "jsonToYaml", "kind": "function", "signature": "(input: string) => ConvertResult", "pure": true }
+          ],
+          "imports": ["js-yaml"],
+          "browserOnly": false
+        },
+        "json-validator": {
+          "path": "src/tools/json/json-validator/logic.ts",
+          "exports": [
+            { "name": "validateJson", "kind": "function", "signature": "(input: string) => JsonValidationResult", "pure": true },
+            { "name": "positionToLineColumn", "kind": "function", "signature": "(text: string, pos: number) => { line: number; column: number }", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "json-viewer": {
+          "path": "src/tools/json/json-viewer/logic.ts",
+          "exports": [
+            { "name": "parseJson", "kind": "function", "signature": "(input: string) => ParseResult", "pure": true },
+            { "name": "typeOf", "kind": "function", "signature": "(value: unknown) => JsonType", "pure": true },
+            { "name": "typeColor", "kind": "function", "pure": true },
+            { "name": "stringifyNode", "kind": "function", "pure": true },
+            { "name": "previewNode", "kind": "function", "pure": true },
+            { "name": "JsonType", "kind": "type" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "unescape-json": {
+          "path": "src/tools/json/unescape-json/logic.ts",
+          "exports": [
+            { "name": "unescapeJsonString", "kind": "function", "signature": "(input: string) => UnescapeResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "yaml-to-json": {
+          "path": "src/tools/json/yaml-to-json/logic.ts",
+          "exports": [
+            { "name": "yamlToJson", "kind": "function", "signature": "(input: string) => ConvertResult", "pure": true }
+          ],
+          "imports": ["js-yaml"],
+          "browserOnly": false
+        }
+      }
+    },
+    "markdown": {
+      "count": 7,
+      "tools": {
+        "checklist-generator": {
+          "path": "src/tools/markdown/checklist-generator/logic.ts",
+          "exports": [
+            { "name": "buildChecklist", "kind": "function", "pure": true },
+            { "name": "DEFAULT_ITEMS", "kind": "const" },
+            { "name": "ChecklistOptions", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "html-to-markdown": {
+          "path": "src/tools/markdown/html-to-markdown/logic.ts",
+          "exports": [
+            { "name": "htmlToMarkdown", "kind": "function", "signature": "(html: string) => string", "pure": true },
+            { "name": "SAMPLE_HTML", "kind": "const" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Pure string transform, no DOM"
+        },
+        "markdown-editor": {
+          "path": "src/tools/markdown/markdown-editor/logic.ts",
+          "exports": [
+            { "name": "sanitizeHtml", "kind": "function", "pure": true },
+            { "name": "countMarkdownStats", "kind": "function", "signature": "(md: string) => MdStats", "pure": true },
+            { "name": "SAMPLE_MARKDOWN", "kind": "const" },
+            { "name": "MdStats", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "markdown-table-generator": {
+          "path": "src/tools/markdown/markdown-table-generator/logic.ts",
+          "exports": [
+            { "name": "buildMarkdownTable", "kind": "function", "pure": true },
+            { "name": "escapeCell", "kind": "function", "pure": true },
+            { "name": "resizeCells", "kind": "function", "pure": true },
+            { "name": "DEFAULT_CELLS", "kind": "const" },
+            { "name": "Alignment", "kind": "type" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "markdown-to-html": {
+          "path": "src/tools/markdown/markdown-to-html/logic.ts",
+          "exports": [
+            { "name": "markdownToHtml", "kind": "function", "signature": "(md: string, opts: MdOptions) => MdToHtmlResult", "pure": true },
+            { "name": "sanitizeHtml", "kind": "function", "pure": true },
+            { "name": "escapeInlineHtml", "kind": "function", "pure": true },
+            { "name": "SAMPLE_MARKDOWN", "kind": "const" },
+            { "name": "MdToHtmlResult", "kind": "interface" }
+          ],
+          "imports": ["marked"],
+          "browserOnly": true,
+          "browserApis": ["document.createElement", "Blob"],
+          "notes": "Uses document.createElement + Blob; needs DOM polyfill or jsdom for Node tests"
+        },
+        "mermaid-preview": {
+          "path": "src/tools/markdown/mermaid-preview/logic.ts",
+          "exports": [
+            { "name": "SAMPLE_MERMAID", "kind": "const" },
+            { "name": "formatMermaidError", "kind": "function", "signature": "(err: unknown) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "Most of the rendering lives in the component (uses `mermaid`); pure logic here is small"
+        },
+        "syntax-highlighter": {
+          "path": "src/tools/markdown/syntax-highlighter/logic.ts",
+          "exports": [
+            { "name": "highlightCode", "kind": "function", "signature": "(code: string, language: string) => HighlightResult", "pure": true },
+            { "name": "escapeHtml", "kind": "function", "pure": true },
+            { "name": "wrapHtml", "kind": "function", "pure": true },
+            { "name": "scopeThemeCss", "kind": "function", "pure": true },
+            { "name": "SAMPLE_CODE", "kind": "const" },
+            { "name": "SAMPLE_HTML", "kind": "const" },
+            { "name": "HighlightResult", "kind": "interface" }
+          ],
+          "imports": ["highlight.js"],
+          "browserOnly": false
+        }
+      }
+    },
+    "pdf": {
+      "count": 5,
+      "tools": {
+        "image-to-pdf": {
+          "path": "src/tools/pdf/image-to-pdf/logic.ts",
+          "exports": [
+            { "name": "imagesToPdf", "kind": "function", "signature": "(files: File[], opts: ImageToPdfOptions) => Promise<ImageToPdfResult>", "async": true },
+            { "name": "loadImageDataUrl", "kind": "function", "signature": "(file: File) => Promise<string>", "async": true }
+          ],
+          "imports": ["pdf-lib"],
+          "browserOnly": true,
+          "browserApis": ["FileReader", "File"]
+        },
+        "pdf-merger": {
+          "path": "src/tools/pdf/pdf-merger/logic.ts",
+          "exports": [
+            { "name": "mergePdfs", "kind": "function", "signature": "(files: File[]) => Promise<MergeResult>", "async": true }
+          ],
+          "imports": ["pdf-lib"],
+          "browserOnly": true,
+          "browserApis": ["File"]
+        },
+        "pdf-rotator": {
+          "path": "src/tools/pdf/pdf-rotator/logic.ts",
+          "exports": [
+            { "name": "rotatePdf", "kind": "function", "async": true },
+            { "name": "getPdfPageCount", "kind": "function", "signature": "(file: File) => Promise<number>", "async": true },
+            { "name": "Rotation", "kind": "type" },
+            { "name": "ApplyMode", "kind": "type" },
+            { "name": "RotateResult", "kind": "interface" }
+          ],
+          "imports": ["pdf-lib"],
+          "browserOnly": true,
+          "browserApis": ["File"]
+        },
+        "pdf-splitter": {
+          "path": "src/tools/pdf/pdf-splitter/logic.ts",
+          "exports": [
+            { "name": "splitAllPages", "kind": "function", "signature": "(file: File) => Promise<SplitPage[]>", "async": true },
+            { "name": "extractPageRange", "kind": "function", "async": true },
+            { "name": "getPdfPageCount", "kind": "function", "async": true },
+            { "name": "SplitPage", "kind": "interface" }
+          ],
+          "imports": ["pdf-lib"],
+          "browserOnly": true,
+          "browserApis": ["btoa", "File"]
+        },
+        "pdf-watermark": {
+          "path": "src/tools/pdf/pdf-watermark/logic.ts",
+          "exports": [
+            { "name": "watermarkPdf", "kind": "function", "async": true },
+            { "name": "hexToRgb01", "kind": "function", "pure": true },
+            { "name": "WatermarkResult", "kind": "interface" }
+          ],
+          "imports": ["pdf-lib"],
+          "browserOnly": true,
+          "browserApis": ["File"]
+        }
+      }
+    },
+    "regex": {
+      "count": 4,
+      "tools": {
+        "common-regex-patterns": {
+          "path": "src/tools/regex/common-regex-patterns/logic.ts",
+          "exports": [
+            { "name": "COMMON_PATTERNS", "kind": "const" },
+            { "name": "testPattern", "kind": "function", "pure": true },
+            { "name": "HighlightRange", "kind": "interface" },
+            { "name": "PatternTestResult", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "regex-cheatsheet": {
+          "path": "src/tools/regex/regex-cheatsheet/logic.ts",
+          "exports": [
+            { "name": "CHEAT_SECTIONS", "kind": "const" },
+            { "name": "findMatches", "kind": "function", "pure": true },
+            { "name": "MatchFindResult", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "regex-explainer": {
+          "path": "src/tools/regex/regex-explainer/logic.ts",
+          "exports": [
+            { "name": "explainRegex", "kind": "function", "signature": "(pattern: string) => RegexExplainResult", "pure": true },
+            { "name": "RegexToken", "kind": "interface" },
+            { "name": "RegexExplainResult", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "regex-tester": {
+          "path": "src/tools/regex/regex-tester/logic.ts",
+          "exports": [
+            { "name": "testRegex", "kind": "function", "signature": "(pattern: string, flags: string, text: string) => RegexTestOutput", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "text": {
+      "count": 19,
+      "tools": {
+        "case-converter": {
+          "path": "src/tools/text/case-converter/logic.ts",
+          "exports": [
+            { "name": "toUppercase", "kind": "function", "pure": true },
+            { "name": "toLowercase", "kind": "function", "pure": true },
+            { "name": "toTitleCase", "kind": "function", "pure": true },
+            { "name": "toCamelCase", "kind": "function", "pure": true },
+            { "name": "toPascalCase", "kind": "function", "pure": true },
+            { "name": "toKebabCase", "kind": "function", "pure": true },
+            { "name": "toSnakeCase", "kind": "function", "pure": true },
+            { "name": "toConstantCase", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "csv-to-text": {
+          "path": "src/tools/text/csv-to-text/logic.ts",
+          "exports": [
+            { "name": "parseCsv", "kind": "function", "signature": "(input: string) => string[][]", "pure": true },
+            { "name": "formatCsv", "kind": "function", "signature": "(input: string, style: CsvStyle, hasHeader: boolean) => CsvFormatResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "find-replace": {
+          "path": "src/tools/text/find-replace/logic.ts",
+          "exports": [
+            { "name": "findReplace", "kind": "function", "signature": "(text: string, opts: FindReplaceOptions) => FindReplaceResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "lorem-ipsum": {
+          "path": "src/tools/text/lorem-ipsum/logic.ts",
+          "exports": [
+            { "name": "generateLorem", "kind": "function", "signature": "(unit: LoremUnit, count: number, includeOpening: boolean) => string" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true
+        },
+        "random-text": {
+          "path": "src/tools/text/random-text/logic.ts",
+          "exports": [
+            { "name": "generateRandomText", "kind": "function", "signature": "(opts: RandomTextOptions) => string" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true
+        },
+        "read-time-estimator": {
+          "path": "src/tools/text/read-time-estimator/logic.ts",
+          "exports": [
+            { "name": "estimateReadTime", "kind": "function", "signature": "(input: string, wpm: number) => ReadTimeResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "remove-duplicate-lines": {
+          "path": "src/tools/text/remove-duplicate-lines/logic.ts",
+          "exports": [
+            { "name": "dedupeLines", "kind": "function", "signature": "(input: string, opts: DedupeOptions) => DedupeResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "remove-empty-lines": {
+          "path": "src/tools/text/remove-empty-lines/logic.ts",
+          "exports": [
+            { "name": "removeEmptyLines", "kind": "function", "signature": "(input: string, removeWhitespaceOnly: boolean) => RemoveEmptyResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "reverse-lines": {
+          "path": "src/tools/text/reverse-lines/logic.ts",
+          "exports": [
+            { "name": "reverseLines", "kind": "function", "signature": "(input: string, mode: ReverseMode) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "sentence-counter": {
+          "path": "src/tools/text/sentence-counter/logic.ts",
+          "exports": [
+            { "name": "detectSentences", "kind": "function", "pure": true },
+            { "name": "sentenceStats", "kind": "function", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "shuffle-lines": {
+          "path": "src/tools/text/shuffle-lines/logic.ts",
+          "exports": [
+            { "name": "shuffleLines", "kind": "function", "signature": "(input: string, keepFirstN: number) => string" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true
+        },
+        "slug-generator": {
+          "path": "src/tools/text/slug-generator/logic.ts",
+          "exports": [
+            { "name": "slugify", "kind": "function", "signature": "(input: string, opts: SlugOptions) => string", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "sort-lines": {
+          "path": "src/tools/text/sort-lines/logic.ts",
+          "exports": [
+            { "name": "sortLines", "kind": "function", "signature": "(input: string, opts: SortOptions) => string[]", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "notes": "`random` mode is non-deterministic"
+        },
+        "text-cleaner": {
+          "path": "src/tools/text/text-cleaner/logic.ts",
+          "exports": [
+            { "name": "cleanText", "kind": "function", "signature": "(input: string, opts: CleanOptions) => CleanResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "text-compare": {
+          "path": "src/tools/text/text-compare/logic.ts",
+          "exports": [
+            { "name": "levenshtein", "kind": "function", "signature": "(a: string, b: string) => number", "pure": true },
+            { "name": "compareTexts", "kind": "function", "signature": "(a: string, b: string) => CompareResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "text-diff": {
+          "path": "src/tools/text/text-diff/logic.ts",
+          "exports": [
+            { "name": "diffLines", "kind": "function", "signature": "(original: string, changed: string) => DiffResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "text-statistics": {
+          "path": "src/tools/text/text-statistics/logic.ts",
+          "exports": [
+            { "name": "analyzeText", "kind": "function", "signature": "(input: string) => TextStats", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "trim-lines": {
+          "path": "src/tools/text/trim-lines/logic.ts",
+          "exports": [
+            { "name": "trimLines", "kind": "function", "signature": "(input: string, opts: TrimOptions) => TrimResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "word-counter": {
+          "path": "src/tools/text/word-counter/logic.ts",
+          "exports": [
+            { "name": "calculateTextStats", "kind": "function", "signature": "(text: string) => WordStats", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        }
+      }
+    },
+    "uuid": {
+      "count": 4,
+      "tools": {
+        "guid-validator": {
+          "path": "src/tools/uuid/guid-validator/logic.ts",
+          "exports": [
+            { "name": "validateGuid", "kind": "function", "signature": "(input: string) => GuidValidationResult", "pure": true },
+            { "name": "validateBulkGuids", "kind": "function", "signature": "(input: string) => GuidBulkResult", "pure": true }
+          ],
+          "imports": [],
+          "browserOnly": false
+        },
+        "nanoid-generator": {
+          "path": "src/tools/uuid/nanoid-generator/logic.ts",
+          "exports": [
+            { "name": "generateNanoids", "kind": "function", "signature": "(opts: NanoidOptions) => string[]" },
+            { "name": "ALPHABETS", "kind": "const" },
+            { "name": "NanoidAlphabet", "kind": "type" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true,
+          "uses": ["crypto.getRandomValues", "Math.random"]
+        },
+        "ulid-generator": {
+          "path": "src/tools/uuid/ulid-generator/logic.ts",
+          "exports": [
+            { "name": "generateUlids", "kind": "function", "signature": "(opts: UlidOptions) => string[]" },
+            { "name": "UlidOptions", "kind": "interface" }
+          ],
+          "imports": [],
+          "browserOnly": false,
+          "nonDeterministic": true,
+          "uses": ["crypto.getRandomValues", "Math.random"],
+          "notes": "Monotonic ULID generator with clock-based tiebreaker - pin timestamp for deterministic tests"
+        },
+        "uuid-generator": {
+          "path": "src/tools/uuid/uuid-generator/logic.ts",
+          "exports": [
+            { "name": "generateUuids", "kind": "function", "signature": "(count: number = 1, uppercase: boolean = false, hyphens: boolean = true) => string[]" }
+          ],
+          "imports": ["uuid"],
+          "browserOnly": false,
+          "nonDeterministic": true
+        }
+      }
+    }
+  },
+  "statistics": {
+    "pureSyncNodeTestable": 78,
+    "nonDeterministic": 7,
+    "asyncBrowserOnly": 13,
+    "externalDeps": {
+      "crypto-js": ["aes-encrypt-decrypt", "hash-generator", "hmac-generator"],
+      "pako": ["gzip-compressor"],
+      "js-yaml": ["json-to-yaml", "yaml-to-json"],
+      "marked": ["markdown-to-html"],
+      "highlight.js": ["syntax-highlighter"],
+      "pdf-lib": ["pdf-watermark", "pdf-splitter", "pdf-rotator", "pdf-merger", "image-to-pdf"],
+      "uuid": ["uuid-generator"]
+    },
+    "browserOnlyTools": [
+      "image/base64-image-encoder",
+      "image/color-extractor",
+      "image/image-compressor",
+      "image/image-format-converter",
+      "image/image-resizer (partially)",
+      "pdf/* (all 5 use File / FileReader)",
+      "css/css-minifier (uses Blob for byte size)",
+      "markdown/markdown-to-html (uses document.createElement + Blob)",
+      "crypto/jwt-decoder (uses atob - Node>=16 OK)"
+    ],
+    "nonDeterministicTools": [
+      "crypto/password-generator",
+      "css/border-radius-generator",
+      "text/lorem-ipsum",
+      "text/random-text",
+      "text/shuffle-lines",
+      "text/sort-lines (random mode only)",
+      "uuid/nanoid-generator",
+      "uuid/ulid-generator",
+      "uuid/uuid-generator"
+    ]
+  }
+}

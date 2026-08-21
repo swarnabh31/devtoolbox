@@ -1,0 +1,10 @@
+node_modules/
+build/
+dist/
+coverage/
+server.js
+.env*
+!.env.example
+.DS_Store
+*.log
+.aistudio/
